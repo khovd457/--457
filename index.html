@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <title>Барилгын Байршлууд</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #005fa3;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+
+    .popup-content {
+      max-width: 250px;
+    }
+
+    .popup-content img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Манай Барилга Байгууллагууд</h1>
+    <p>Газрын зураг дээр дарж дэлгэрэнгүй мэдээлэл үзнэ үү</p>
+  </header>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Газрын зураг төвлөрөх координат (Улаанбаатар хот)
+    const map = L.map('map').setView([47.9185, 106.9170], 13);
+
+    // Суурь зураг (OpenStreetMap)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+    }).addTo(map);
+
+    // Барилга бүрийн мэдээлэл
+    const buildings = [
+      {
+        name: "Central Tower",
+        coords: [47.9196, 106.9177],
+        image: "https://upload.wikimedia.org/wikipedia/commons/9/97/Central_Tower_Ulaanbaatar.jpg",
+        description: "Улаанбаатар хотын төвд байрлах тансаг зэрэглэлийн оффис барилга."
+      },
+      {
+        name: "Blue Sky Tower",
+        coords: [47.9179, 106.9246],
+        image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Blue_Sky_Tower_Ulaanbaatar.jpg",
+        description: "Бизнес болон зочид буудлын зориулалттай өндөр барилга."
+      },
+      {
+        name: "Shangri-La Complex",
+        coords: [47.9182, 106.9263],
+        image: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Shangri-La_UB.jpg",
+        description: "Худалдаа, оффис, орон сууц хосолсон олон улсын цогцолбор."
+      }
+    ];
+
+    // Маркер бүрийг газрын зураг дээр нэмэх
+    buildings.forEach(b => {
+      L.marker(b.coords)
+        .addTo(map)
+        .bindPopup(`
+          <div class="popup-content">
+            <h3>${b.name}</h3>
+            <img src="${b.image}" alt="${b.name}" />
+            <p>${b.description}</p>
+          </div>
+        `);
+    });
+  </script>
+
+</body>
+</html>
